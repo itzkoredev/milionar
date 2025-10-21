@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chcete být milionářem?</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pozadí s animací -->
+    <div class="background">
+        <div class="spotlight spotlight-1"></div>
+        <div class="spotlight spotlight-2"></div>
+        <div class="spotlight spotlight-3"></div>
+        <div class="light-beam"></div>
+        <div class="light-beam"></div>
+        <div class="light-beam"></div>
+        <div class="light-beam"></div>
+        <div class="light-beam"></div>
+    </div>
+
+    <!-- Particles kontejner -->
+    <div id="particlesContainer" class="particles"></div>
+
+    <!-- Dramatický overlay -->
+    <div id="dramaticOverlay" class="dramatic-overlay"></div>
+
+    <!-- Zlatý déšť pro výhru -->
+    <div id="goldenRain" class="golden-rain" style="display: none;"></div>
+
+    <!-- Hlavní kontejner -->
+    <div class="game-container">
+        <!-- Úvodní obrazovka -->
+        <div id="startScreen" class="screen active">
+            <div class="logo-container">
+                <h1 class="main-title">CHCETE BÝT</h1>
+                <h1 class="main-title-highlight">MILIONÁŘEM?</h1>
+                <div class="title-underline"></div>
+            </div>
+            <button id="startBtn" class="start-btn">
+                <span class="btn-text">ZAČÍT HRÁT</span>
+                <span class="btn-glow"></span>
+            </button>
+            <div class="start-info">
+                <p>Odpovězte na 15 otázek a vyhrajte 1 000 000 Kč!</p>
+            </div>
+        </div>
+
+        <!-- Herní obrazovka -->
+        <div id="gameScreen" class="screen">
+            <!-- Horní lišta s logem a číslem otázky -->
+            <div class="top-bar">
+                <div class="question-number">
+                    Otázka <span id="currentQuestion">1</span> z 15
+                </div>
+                <div class="current-prize">
+                    <span class="prize-label">Hrajete o:</span>
+                    <span id="currentPrizeAmount" class="prize-amount">500 Kč</span>
+                </div>
+            </div>
+
+            <!-- Otázka -->
+            <div class="question-container">
+                <div class="question-box">
+                    <p id="questionText" class="question-text"></p>
+                </div>
+            </div>
+
+            <!-- Odpovědi -->
+            <div class="answers-container">
+                <div class="answer-option" data-answer="A">
+                    <span class="answer-letter">A:</span>
+                    <span class="answer-text"></span>
+                    <div class="answer-glow"></div>
+                </div>
+                <div class="answer-option" data-answer="B">
+                    <span class="answer-letter">B:</span>
+                    <span class="answer-text"></span>
+                    <div class="answer-glow"></div>
+                </div>
+                <div class="answer-option" data-answer="C">
+                    <span class="answer-letter">C:</span>
+                    <span class="answer-text"></span>
+                    <div class="answer-glow"></div>
+                </div>
+                <div class="answer-option" data-answer="D">
+                    <span class="answer-letter">D:</span>
+                    <span class="answer-text"></span>
+                    <div class="answer-glow"></div>
+                </div>
+            </div>
+
+            <!-- Nápovědy -->
+            <div class="lifelines-container">
+                <button class="lifeline" id="lifeline5050" data-lifeline="5050">
+                    <div class="lifeline-icon">50:50</div>
+                    <div class="lifeline-label">Půl na půl</div>
+                </button>
+                <button class="lifeline" id="lifelinePhone" data-lifeline="phone">
+                    <div class="lifeline-icon">📞</div>
+                    <div class="lifeline-label">Přítel</div>
+                </button>
+                <button class="lifeline" id="lifelineAudience" data-lifeline="audience">
+                    <div class="lifeline-icon">👥</div>
+                    <div class="lifeline-label">Publikum</div>
+                </button>
+            </div>
+
+            <!-- Žebříček výher (postranní panel) -->
+            <div class="prize-ladder">
+                <div class="prize-ladder-title">VÝHERNÍ ŽEBŘÍČEK</div>
+                <div id="prizeLadder" class="ladder-items"></div>
+            </div>
+
+            <!-- Tlačítko pro vzdání se -->
+            <button id="quitBtn" class="quit-btn">Vzdát se s výhrou</button>
+        </div>
+
+        <!-- Konečná obrazovka -->
+        <div id="endScreen" class="screen">
+            <div class="end-container">
+                <h2 id="endTitle" class="end-title"></h2>
+                <div class="final-prize-container">
+                    <p class="final-prize-label">Vaše výhra:</p>
+                    <p id="finalPrize" class="final-prize"></p>
+                </div>
+                <div id="correctAnswerInfo" class="correct-answer-info"></div>
+                <button id="playAgainBtn" class="play-again-btn">
+                    <span class="btn-text">HRÁT ZNOVU</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pro nápovědy -->
+    <div id="lifelineModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div id="modalBody" class="modal-body"></div>
+            <button id="modalClose" class="modal-close">Zavřít</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
